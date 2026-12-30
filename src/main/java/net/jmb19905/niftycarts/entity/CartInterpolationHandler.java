@@ -134,8 +134,8 @@ public class CartInterpolationHandler implements InterpolationHandler {
             float yRot = (float)Mth.rotLerp(delta, this.entity.getYRot(), this.interpolationData.yRot);
             float xRot = (float)Mth.lerp(delta, this.entity.getXRot(), this.interpolationData.xRot);
             double dx = Mth.lerp(delta, this.entity.getDeltaMovement().x, this.interpolationData.deltaMovement.x);
-            double dy = Mth.lerp(delta, this.entity.getDeltaMovement().x, this.interpolationData.deltaMovement.x);
-            double dz = Mth.lerp(delta, this.entity.getDeltaMovement().x, this.interpolationData.deltaMovement.x);
+            double dy = Mth.lerp(delta, this.entity.getDeltaMovement().y, this.interpolationData.deltaMovement.y);
+            double dz = Mth.lerp(delta, this.entity.getDeltaMovement().z, this.interpolationData.deltaMovement.z);
             Vec3 interpolatedVelocity = new Vec3(dx, dy, dz);
             this.entity.setPos(interpolatedPos);
             this.entity.setRot(yRot, xRot);

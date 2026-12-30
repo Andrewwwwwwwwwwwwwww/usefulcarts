@@ -4,7 +4,6 @@ import net.jmb19905.niftycarts.util.NiftyInventory;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.phys.Vec3;
@@ -55,14 +54,12 @@ public abstract class AbstractDrawnInventoryEntity extends AbstractDrawnEntity i
 
     @Override
     public void onDestroyedAndDoDrops(DamageSource source) {
-        if (!(this.level() instanceof ServerLevel)) return;
-        this.chestVehicleDestroyed(source, (ServerLevel) this.level(), this);
+        if (!(this.level() instanceof ServerLevel serverLevel)) return;
+        this.chestVehicleDestroyed(source, serverLevel);
     }
 
     public void remove(Entity.@NotNull RemovalReason removalReason) {
-        if (!this.level().isClientSide() && removalReason.shouldDestroy()) {
-            Containers.dropContents(this.level(), this, this);
-        }
+        this.chestVehicleRemoved(this, removalReason);
         super.remove(removalReason);
     }
 

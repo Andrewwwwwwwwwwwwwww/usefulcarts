@@ -31,11 +31,11 @@
 		}
 	],
 	"depends": {
-		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.3",
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
 		"java": ">=25",
 		"fabric-api": "*",
-		"forgeconfigapiport": ">=26.3.0"
+		"forgeconfigapiport": ">=26.4.0"
 	},
 	"suggests": {
 		"forgeconfigscreens": "*"

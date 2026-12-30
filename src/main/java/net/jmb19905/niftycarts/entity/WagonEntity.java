@@ -144,7 +144,7 @@ public class WagonEntity extends AbstractDrawnInventoryEntity {
             if (!(item.getBlock() instanceof  WoolCarpetBlock block)) return InteractionResult.PASS;
             if (itemStack.getCount() >= 5 || player.hasInfiniteMaterials()) {
                 this.entityData.set(ROOF_COLOR, block.getColor().getId());
-                playSound(SoundEvents.WOOL_PLACE);
+                SoundEvents.WOOL.placeSound().ifPresent(this::playSound);
                 if (!player.hasInfiniteMaterials()) {
                     itemStack.shrink(5);
                     if (!player.getInventory().add(this.entityData.get(EQUIPPED_CARPET))) {
@@ -155,7 +155,7 @@ public class WagonEntity extends AbstractDrawnInventoryEntity {
             }
         } else if (hasRoof()) {
             this.entityData.set(UNFURL, (getUnfurled() + 1) % 3);
-            playSound(SoundEvents.WOOL_STEP);
+            SoundEvents.WOOL.stepSound().ifPresent(this::playSound);
         }
         return InteractionResult.CONSUME;
     }
@@ -235,7 +235,7 @@ public class WagonEntity extends AbstractDrawnInventoryEntity {
         if (this.hasPassenger(passenger)) {
             passenger.setYBodyRot(this.getYRot() + (passenger instanceof TamableAnimal ? 180 : 90) * dir);
             final float f2 = Mth.wrapDegrees(passenger.getYRot() - this.getYRot() - (passenger instanceof TamableAnimal ? 180 : 90) * dir);
-            final float clamped = Mth.clamp(f2, -105.0F, 105.0F);
+            final float clamped = Math.clamp(f2, -105.0F, 105.0F);
             passenger.yRotO += clamped - f2;
             passenger.setYRot(passenger.getYRot() + (clamped - f2));
             passenger.setYHeadRot(passenger.getYRot());

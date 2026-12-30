@@ -4,7 +4,7 @@ import net.jmb19905.niftycarts.NiftyCarts;
 import net.jmb19905.niftycarts.container.WagonMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -34,28 +34,29 @@ public class WagonScreen extends AbstractContainerScreen<@NotNull WagonMenu> {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         int x = (this.width - this.imageWidth) / 2;
         int y = (this.height - this.imageHeight) / 2;
         if (this.containerRows < 12) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND,
+            guiGraphics.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND,
                     x, y, 0, 0, this.imageWidth, 17, 256, 256);
             for (int k = 0; k < this.containerRows; k++) {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND,
+                guiGraphics.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND,
                         x, y + k * 18 + 17, 0, 17, this.imageWidth, 18, 256, 256);
             }
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND,
+            guiGraphics.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND,
                     x, y + this.containerRows * 18 + 17, 0, 36, this.imageWidth, 96, 256, 256);
         } else {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND,
+            guiGraphics.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND,
                     x, y, 0, 132, 230, 17, 256, 256);
             for (int k = 0; k < 9; k++) {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND,
+                guiGraphics.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND,
                         x, y + k * 18 + 17, 0, 17 + 132, 230, 18, 256, 256);
             }
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND,
+            guiGraphics.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND,
                     x, y + 9 * 18 + 17, 0, 167, 230, 17, 256, 256);
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND,
+            guiGraphics.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND,
                     x + 27, y + 9 * 18 + 17 + 13, 0, 49, this.imageWidth, 82, 256, 256);
         }
     }

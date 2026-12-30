@@ -33,7 +33,7 @@ public class SeedDrillMenu extends AbstractContainerMenu {
         this.container = container;
         container.startOpen(inventory.player);
         for (int i = 0; i < SLOT_COUNT; i++) {
-            this.addSlot(new Slot(container, i, 8 + 18 * i, 28) {
+            this.addSlot(new Slot(container, i, 8 + 18 * i, 28, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(@NotNull ItemStack itemStack) {
                     return itemStack.is(NiftyCarts.SEED_DRILL_PLANTABLE)
@@ -44,12 +44,12 @@ public class SeedDrillMenu extends AbstractContainerMenu {
 
         for (int i = 0; i < 3; ++i) {
             for (int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+                this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
 
         for (int k = 0; k < 9; ++k) {
-            this.addSlot(new Slot(inventory, k, 8 + k * 18, 142));
+            this.addSlot(new Slot(inventory, k, 8 + k * 18, 142, Slot.Section.HOTBAR));
         }
     }
 

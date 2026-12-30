@@ -4,8 +4,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectList;
 import it.unimi.dsi.fastutil.objects.ObjectListIterator;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.client.resources.model.sprite.AtlasManager;
 import net.minecraft.resources.Identifier;
 
@@ -31,7 +30,7 @@ public class AssembledTexture {
         return id;
     }
 
-    AbstractTexture assemble(final AtlasManager sprites) {
+    TextureResources assemble(final AtlasManager sprites) {
         final PreparedMaterial[] prepared = new PreparedMaterial[this.materials.size()];
         int resolution = 1;
         for (final ObjectListIterator<CartMaterial> it = this.materials.iterator(); it.hasNext(); ) {
@@ -40,8 +39,9 @@ public class AssembledTexture {
             prepared[i] = p;
             resolution = Math.max(resolution, p.getResolution());
         }
-        final NativeImage image = new NativeImage(this.width * resolution, this.height * resolution, true);
-        for (final PreparedMaterial p : prepared) p.draw(image, resolution);
-        return new DynamicTexture(id::toString, image);
+        try (NativeImage image = new NativeImage(this.width * resolution, this.height * resolution, true)) {
+            for (final PreparedMaterial p : prepared) p.draw(image, resolution);
+            return TextureResources.from2dImage(id::toString, image);
+        }
     }
 }

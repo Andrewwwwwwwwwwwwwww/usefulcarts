@@ -490,7 +490,7 @@ public abstract class AbstractDrawnEntity extends Entity {
                         player.drop(oldBanner, false, Prediction.SERVER_ONLY);
                     }
                 }
-                this.playSound(SoundEvents.WOOD_PLACE, 1.0F, 0.8F);
+                SoundEvents.WOOD.placeSound().ifPresent(sound -> this.playSound(sound, 1.0F, 0.8F));
                 this.setBanner(banner);
             }
             return InteractionResult.SUCCESS;
@@ -658,7 +658,7 @@ public abstract class AbstractDrawnEntity extends Entity {
     }
 
     public WoodType getWoodType(){
-        return WoodType.values().filter(type -> type.name().equals(this.entityData.get(WOOD_TYPE))).findFirst().orElse(null);
+        return NiftyCarts.woodType(this.entityData.get(WOOD_TYPE));
     }
 
     @Override
@@ -677,9 +677,7 @@ public abstract class AbstractDrawnEntity extends Entity {
         optId.ifPresent(value -> this.pullingUUID = value);
         Optional<ItemStack> optItem = input.read("BannerItem", ItemStack.OPTIONAL_CODEC);
         optItem.ifPresent(this::setBanner);
-        Optional<String> woodTypeString = input.getString("WoodType");
-        WoodType woodType = WoodType.values().filter(type -> type.name().equals(woodTypeString.orElse(null))).findFirst().orElse(WoodType.OAK);
-        setWoodType(woodType);
+        setWoodType(NiftyCarts.woodType(input.getStringOr("WoodType", "oak")));
         boolean locked = input.getBooleanOr("Locked", false);
         this.entityData.set(LOCKED, locked);
     }

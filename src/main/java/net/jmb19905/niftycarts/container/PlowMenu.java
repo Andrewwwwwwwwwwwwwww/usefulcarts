@@ -30,18 +30,18 @@ public class PlowMenu extends AbstractContainerMenu {
         checkContainerSize(container, SLOT_COUNT);
         this.container = container;
         container.startOpen(inventory.player);
-        this.addSlot(new Slot(container, 0, 57, 24));
-        this.addSlot(new Slot(container, 1, 80, 17));
-        this.addSlot(new Slot(container, 2, 103, 24));
+        this.addSlot(new Slot(container, 0, 57, 24, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(container, 1, 80, 17, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(container, 2, 103, 24, Slot.Section.CONTAINER));
 
         for (int i = 0; i < 3; ++i) {
             for (int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+                this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
 
         for (int k = 0; k < 9; ++k) {
-            this.addSlot(new Slot(inventory, k, 8 + k * 18, 142));
+            this.addSlot(new Slot(inventory, k, 8 + k * 18, 142, Slot.Section.HOTBAR));
         }
     }
 

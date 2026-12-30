@@ -111,7 +111,7 @@ public final class NiftyCartsConfig {
                     )
                     .define("pull_animals", defaultEntityList);
             this.pullSpeed = builder.comment("Base speed modifier applied to animals (-0.5 = half normal speed)")
-                    .defineInRange("pull_speed", 0.0D, -1.0D, defaultPullSpeed);
+                    .defineInRange("pull_speed", defaultPullSpeed, -1.0D, 0.0D);
             this.adventureModeInteract = builder.comment("Players in adventure mode can interact with cart")
                     .define("adventure_mode_interact", true);
             builder.pop();

@@ -133,7 +133,7 @@
   "key.category.usefulcarts.usefulcarts": "UsefulCarts",
   "key.usefulcarts.action": "Attach/Detach Cart",
   "key.usefulcarts.slow": "Toggle Slow",
-  "message.usefulcarts.slow_toggled_off": "Mount moving normaly, Press %1$s to enable slow speed",
+  "message.usefulcarts.slow_toggled_off": "Mount moving normally, Press %1$s to enable slow speed",
   "message.usefulcarts.slow_toggled_on": "Mount moving slowly, Press %1$s to disable",
   "message.usefulcarts.use_reaper": "Sit on the reaper to use it",
   "stat.usefulcarts.animal_cart_pull_cm": "Distance pulling Animal Cart",

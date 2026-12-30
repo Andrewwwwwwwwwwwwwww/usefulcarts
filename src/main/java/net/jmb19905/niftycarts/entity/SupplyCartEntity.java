@@ -49,7 +49,7 @@ public class SupplyCartEntity extends AbstractCargoCart {
         if (this.hasPassenger(passenger)) {
             passenger.setYBodyRot(this.getYRot() + 180.0F);
             final float f2 = Mth.wrapDegrees(passenger.getYRot() - this.getYRot() + 180.0F);
-            final float f1 = Mth.clamp(f2, -105.0F, 105.0F);
+            final float f1 = Math.clamp(f2, -105.0F, 105.0F);
             passenger.yRotO += f1 - f2;
             passenger.setYRot(passenger.getYRot() + (f1 - f2));
             passenger.setYHeadRot(passenger.getYRot());

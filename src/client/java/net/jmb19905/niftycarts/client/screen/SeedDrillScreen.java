@@ -4,7 +4,7 @@ import net.jmb19905.niftycarts.NiftyCarts;
 import net.jmb19905.niftycarts.container.SeedDrillMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -18,9 +18,10 @@ public class SeedDrillScreen extends AbstractContainerScreen<@NotNull SeedDrillM
     }
 
     @Override
-    public void extractBackground(@NotNull final GuiGraphicsExtractor guiGraphics, final int mouseX, final int mouseY, final float partialTicks) {
+    public void extractBackground(@NotNull final GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         final int i = (this.width - this.imageWidth) / 2;
         final int j = (this.height - this.imageHeight) / 2;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SEED_DRILL_GUI_TEXTURES, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, SEED_DRILL_GUI_TEXTURES, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
     }
 }

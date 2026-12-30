@@ -1,7 +1,8 @@
 package net.jmb19905.niftycarts;
 
 import com.google.common.collect.ImmutableMap;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -46,7 +47,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.neoforged.fml.config.ModConfig;
 import org.jetbrains.annotations.NotNull;
 import oshi.util.tuples.Triplet;
 
@@ -185,7 +185,8 @@ public class NiftyCarts implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.COMMON, NiftyCartsConfig.spec());
+		// keep the old file name so existing settings still load
+		ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.LOCAL, NiftyCartsConfig.spec(), MOD_ID + "-common.toml");
 
         for (Identifier stat : CART_PULL_CM.values()) {
             registerStat(stat, StatFormatter.DISTANCE);
@@ -274,6 +275,13 @@ public class NiftyCarts implements ModInitializer {
 		ResourceKey<@NotNull Item> key = ResourceKey.create(Registries.ITEM, resLoc(id));
 		I item = function.apply(new Item.Properties().setId(key));
 		return Registry.register(BuiltInRegistries.ITEM, key, item);
+	}
+
+	public static WoodType woodType(String name) {
+		for (WoodType type : VANILLA_WOOD_TYPES) {
+			if (type.name().equals(name)) return type;
+		}
+		return WoodType.OAK;
 	}
 
 	public static Identifier resLoc(String name) {
